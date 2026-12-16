@@ -1,0 +1,177 @@
+{
+    "faqs": [
+        {
+            "group": "General Information",
+            "question": "Who is Escapes Portugal for?",
+            "answer": "<p>Our tours are designed for couples, families, solo travellers, and groups who want to explore Portugal in comfort and style.</p>"
+        },
+        {
+            "group": "General Information",
+            "question": "What types of tours do you offer?",
+            "answer": "<p>We offer self-drive, chauffeur-driven, and coach tours across Portugal. Each can be tailored to match your pace and travel style.</p>"
+        },
+        {
+            "group": "General Information",
+            "question": "Why should I book with Escapes Portugal?",
+            "answer": "<p>We handle everything — from expert planning and handpicked stays to 24/7 support — delivering a seamless Portugal experience without the stress.</p>"
+        },
+        {
+            "group": "Booking & Payments",
+            "question": "How do I book a tour with Escapes Portugal?",
+            "answer": "<p>You can request a quote through our website or contact our travel team for a custom-built itinerary.</p>"
+        },
+        {
+            "group": "Booking & Payments",
+            "question": "What payment methods do you accept?",
+            "answer": "<p>We accept major credit cards and secure bank transfers. Full details are provided during booking.</p>"
+        },
+        {
+            "group": "Booking & Payments",
+            "question": "Is a deposit required to confirm my booking?",
+            "answer": "<p> Yes. A deposit is required to secure your tour, with the remaining balance due before departure.</p>"
+        },
+        {
+            "group": "Booking & Payments",
+            "question": "Can I change or cancel my booking?",
+            "answer": "<p>Yes. Change and cancellation terms vary by itinerary. Please refer to your booking confirmation for details.</p>"
+        },
+        {
+            "group": "Booking & Payments",
+            "question": "Are there any additional fees or hidden costs?",
+            "answer": "<p>No. Our pricing is transparent and clearly outlines what is included. Optional extras are always specified.</p>"
+        },
+        {
+            "group": "Tours & Itineraries",
+            "question": "Can I customise my itinerary?",
+            "answer": "<p>Absolutely. We specialise in personalised Portugal journeys tailored to your interests.</p>"
+        },
+        {
+            "group": "Tours & Itineraries",
+            "question": "Are tours available year-round?",
+            "answer": "<p>Yes. Portugal is a year-round destination, though availability may vary by season.</p>"
+        },
+        {
+            "group": "Tours & Itineraries",
+            "question": "What type of accommodation is included?",
+            "answer": "<p>We select quality boutique, premium, and comfort-level stays depending on your chosen tour style.</p>"
+        },
+        {
+            "group": "Tours & Itineraries",
+            "question": "Are guided tours included?",
+            "answer": "<p>Many packages include guided experiences. Private guides can also be arranged upon request.</p>"
+        },
+        {
+            "group": "Tours & Itineraries",
+            "question": "Is transportation included?",
+            "answer": "<p>Yes. Depending on your tour, this may include rental cars, private chauffeurs, transfers, or coach travel.</p>"
+        },
+        {
+            "group": "Travel Requirements",
+            "question": "Do I need a visa to travel to Portugal?",
+            "answer": "<p>Visa requirements depend on your nationality. Portugal is part of the Schengen Area. We recommend checking official guidelines before travel.</p>"
+        },
+        {
+            "group": "Travel Requirements",
+            "question": "Are there any travel restrictions?",
+            "answer": "<p> Entry policies may change. We will provide up-to-date information prior to your departure.</p>"
+        },
+        {
+            "group": "Travel Requirements",
+            "question": "Do I need travel insurance?",
+            "answer": "<p>Yes. Comprehensive travel insurance is strongly recommended for medical cover and cancellations.</p>"
+        },
+        {
+            "group": "Travel Requirements",
+            "question": "What should I pack for Portugal?",
+            "answer": "<p>Comfortable walking shoes, layered clothing, sun protection, and smart-casual attire for dining are recommended. A full packing guide is provided after booking.</p>"
+        },
+        {
+            "group": "On Tour",
+            "question": "Will someone meet me at the airport?",
+            "answer": "<p>Airport transfers are included in most chauffeur-driven and coach tours unless stated otherwise.</p>"
+        },
+        {
+            "group": "On Tour",
+            "question": "How will I receive my travel documents?",
+            "answer": "<p>You’ll receive a digital travel pack including your itinerary, vouchers, and local recommendations.</p>"
+        },
+        {
+            "group": "On Tour",
+            "question": "What support is available during my trip?",
+            "answer": "<p>Our team provides 24/7 support throughout your journey.</p>"
+        },
+        {
+            "group": "On Tour",
+            "question": "Is Wi-Fi available?",
+            "answer": "<p>Most accommodations and coaches offer Wi-Fi. Coverage may vary in rural regions.</p>"
+        },
+        {
+            "group": "On Tour",
+            "question": "Can I extend my stay?",
+            "answer": "<p>Of course. We can arrange additional nights, experiences, or destinations across Portugal.</p>"
+        }
+    ],
+    "team": [
+        {
+            "name": "Micheal Devaney",
+            "bio": "Hi, I’m Micheal, a Travel Consultant at Escapes Portugal. I specialise in creating balanced Portugal journeys that blend iconic cities, coastal escapes, and relaxed vineyard stays into seamless, well-paced experiences.",
+            "photo": "src:2026/04/micheal-devaney-69e0c55403f6c.webp"
+        },
+        {
+            "name": "Shaun Liszek",
+            "bio": "I’m Shaun, and I love designing trips that combine culture, history, and authentic local flavour. From Portugal’s vibrant cities to its quieter countryside, I focus on journeys that feel enriching without ever feeling rushed.",
+            "photo": "src:2026/04/shaun-liszek-69e0c5568bcf0.webp"
+        },
+        {
+            "name": "Roman Shepley",
+            "bio": "Hey, I’m Roman. I craft itineraries that go beyond the highlights, introducing travellers to hidden villages, scenic coastal drives, and genuine local experiences that make Portugal feel personal and unique.",
+            "photo": "src:2026/04/roman-shepley-69e0c55552196.webp"
+        },
+        {
+            "name": "Mike Connolly",
+            "bio": "Hey, I’m Mike. I focus on smooth, well-paced Portugal adventures that let you travel without stress. Whether self-drive, chauffeur, or coach, I create journeys that feel effortless from start to finish.",
+            "photo": "src:2026/04/mike-connolly-69e0c55542283.webp"
+        },
+        {
+            "name": "Brian Reidy",
+            "bio": "I’m Brian, and I have a deep appreciation for Portugal’s landscapes and scenic routes. I plan trips that highlight breathtaking coastlines, vineyard valleys, and days that flow naturally from one experience to the next.",
+            "photo": "src:2026/04/brian-reidy-69e0c5528ced7.webp"
+        },
+        {
+            "name": "Adam Smith",
+            "bio": "I’m Adam, and I turn Portugal travel ideas into carefully structured, personalised journeys. From historic cities to relaxed coastal stays, I focus on trips that reflect your style and vision.",
+            "photo": "src:2026/04/adam-smith-69e0c552968f7.webp"
+        }
+    ],
+    "testimonials": [
+        {
+            "name": "Emily B.",
+            "text": "Our self-drive journey through Portugal was incredible. Every route, boutique stay, and wine stop felt thoughtfully chosen. We explored coastal towns and hidden villages at our own pace without ever feeling lost. It was the perfect mix of freedom and guidance.",
+            "date": "3 days ago"
+        },
+        {
+            "name": "Michael T.",
+            "text": "The chauffeur-driven experience was exceptional. From scenic coastal roads to historic cities, everything felt seamless and elevated. Our driver shared local insights that made the trip even more meaningful. We relaxed, enjoyed the views, and simply soaked in Portugal.",
+            "date": "5 days ago"
+        },
+        {
+            "name": "Daniel C.",
+            "text": "We loved our coach tour across Portugal. The itinerary covered iconic landmarks and charming towns, all organised flawlessly. It was stress-free, social, and perfectly paced. A fantastic way to experience the country without worrying about the details.",
+            "date": "7 days ago"
+        }
+    ],
+    "legal": {
+        "terms": {
+            "title": "Terms And Conditions",
+            "updated": "September 15, 2025",
+            "body": "<p>Welcome to Escapes Portugal. These Terms and Conditions (“Terms”) govern your use of our website, services, and tour packages. By booking a tour or using our services, you agree to be bound by these Terms. Please read them carefully before proceeding.</p>\n<h2>1. Definitions</h2>\n<ul><li><strong>“Company,”</strong> <strong>“we,”</strong> <strong>“our,” “us</strong>” refers to Escapes Portugal Tours.\u2028</li><li><strong>“Customer,”</strong> <strong>“traveler,”</strong> <strong>“you,”</strong> <strong>“your”</strong> refers to the person booking or using our services.</li><li><strong>“Services”</strong> refers to tours, itineraries, travel arrangements, accommodations, transport, and related travel experiences provided by us.\u2028</li></ul>\n<h2>2. Booking and Payments</h2>\n<ul><li>A booking is confirmed only after receiving a completed booking form and the required deposit.</li><li>Final payment must be made within the deadline stated in your confirmation invoice. Failure to pay may result in cancellation of your booking.</li><li>Prices are quoted in Portugal (EUR) unless otherwise stated and are subject to change due to currency fluctuations, government taxes, or supplier changes.</li></ul>\n<h2>3. Cancellations and Refunds</h2>\n<ul><li><strong>Customer Cancellations:</strong> If you cancel your booking, cancellation fees may apply depending on the time before departure. Refunds will be processed according to our cancellation policy stated at the time of booking.\u2028</li><li><strong>Company Cancellations:</strong> We reserve the right to cancel or reschedule tours due to unforeseen circumstances (e.g., weather, safety concerns, supplier cancellations). In such cases, we will provide a full refund or an alternative tour option.\u2028</li><li><strong>Refunds</strong> will not be granted for unused services, early departures, or no-shows.\u2028</li></ul>\n<h2>4. Travel Insurance</h2>\n<p>We strongly recommend that all travelers purchase comprehensive travel insurance that covers trip cancellations, medical emergencies, baggage loss, and other unforeseen events. The company is not responsible for costs arising from lack of insurance.</p>\n<h2>5. Passports, Visas, and Health Requirements</h2>\n<ul><li>It is your responsibility to ensure that you hold a valid passport, visas, and required health documents before traveling.</li><li>Escapes Portugal is not responsible for denied entry due to incomplete or incorrect documentation.</li><li>We may provide general information, but the traveler is ultimately responsible.</li></ul>\n<h2>6. Tour Inclusions and Exclusions</h2>\n<ul><li><strong>Inclusions:</strong> Accommodation, transport, activities, and meals as specified in your itinerary.</li><li><strong>Exclusions:</strong> International flights, visa fees, travel insurance, personal expenses, optional activities, and gratuities unless otherwise stated.\u2028</li></ul>\n<h2>7. Changes to Itineraries</h2>\n<ul><li>We reserve the right to modify itineraries due to weather, safety concerns, or operational reasons.</li><li>Reasonable efforts will be made to provide similar alternatives of equal value.</li><li>No refunds will be issued for changes beyond our control.\u2028</li></ul>\n<h2>8. Traveler Responsibilities</h2>\n<p>By booking with us, you agree to:</p><ul><li>Provide accurate and complete personal information.</li><li>Comply with local laws, customs, and regulations during your trip.</li><li>Follow the instructions of guides and tour leaders to ensure safety and enjoyment for all participants.</li></ul><p>Take responsibility for any damages caused by your actions.\u2028</p>\n<h2>9. Health and Fitness</h2>\n<ul><li>Some tours may involve physical activity. It is your responsibility to ensure you are medically fit to participate.</li><li>You must inform us of any medical conditions, disabilities, or dietary restrictions at the time of booking</li><li>The company reserves the right to refuse participation if a traveler’s condition poses a risk to themselves or others.</li></ul>\n<h2>10. Liability Disclaimer</h2>\n<ul><li>Escapes Portugal acts as an agent for hotels, transport providers, and activity operators. We are not liable for acts, omissions, or negligence of these third parties.</li><li>We are not responsible for delays, cancellations, accidents, natural disasters, or events beyond our control.</li><li>To the fullest extent permitted by law, our liability for loss, damage, or injury is limited to the amount paid for the service in question.\u2028</li></ul>\n<h2>11. Force Majeure</h2>\n<p>We are not liable for delays, changes, or cancellations caused by events outside our reasonable control, including but not limited to natural disasters, pandemics, strikes, political unrest, or government actions.</p>\n<h2>12. Intellectual Property</h2>\n<p>All content on our website—including text, images, graphics, and logos—remains the property of Escapes Portugal. It may not be copied, modified, or distributed without prior written consent.</p>\n<h2>13. Privacy Policy</h2>\n<p>Your personal data is collected and processed in line with our [Privacy Policy]. By using our services, you consent to the use of your information as outlined in that policy.</p>\n<h2>14. Governing Law</h2>\n<p>The laws of Portugal govern these Terms and Conditions. Any disputes shall be subject to the exclusive jurisdiction of the Portugal courts.</p>\n<h2>15. Contact Us</h2>\n<p>If you have any questions about these Terms and Conditions, please contact us at:</p>\n<p>Escapes Portugal\u2028Kilroys House,</p>\n<p>Patrick Street, Mullingar, Co. Westmeath, N91 N6CW</p>\n<p>Email: marketing@escapesportugal.com Phone: +1 978-951-2191</p>\n<h2>Embark on Your Next Adventure Book Your Dream Tour Today!</h2>\n<h2>214</h2>\n<h2>NZ LOCATIONS</h2>\n<h2>149</h2>\n<h2>PRIVATE TOURS</h2>\n<h2>12</h2>\n<h2>PERSONAL ADVISORS</h2>\n<h2>7</h2>\n<h2>Days Support</h2>\n<h2>What Travelers Are Saying About Our Tours</h2>\n<p>★★★★★</p>\n<p>Our self-drive journey through Portugal was incredible. Every route, boutique stay, and wine stop felt thoughtfully chosen. We explored coastal towns and hidden villages at our own pace without ever feeling lost. It was the perfect mix of freedom and guidance.</p>\n<p>Emily B.</p>\n<p>3 days ago</p>\n<p>★★★★★</p>\n<p>The chauffeur-driven experience was exceptional. From scenic coastal roads to historic cities, everything felt seamless and elevated. Our driver shared local insights that made the trip even more meaningful. We relaxed, enjoyed the views, and simply soaked in Portugal.</p>\n<p>Michael T.</p>\n<p>5 days ago</p>\n<p>★★★★★</p>\n<p>We loved our coach tour across Portugal. The itinerary covered iconic landmarks and charming towns, all organised flawlessly. It was stress-free, social, and perfectly paced. A fantastic way to experience the country without worrying about the details.</p>\n<p>Daniel C.</p>\n<p>7 days ago</p>\n<h2>Stress-Free Payments with Our Simple Online Booking System</h2>\n<p>Planning a group trip should be fun, not stressful. Our easy-to-use payment system eliminates the hassle of chasing down payments from your group, making booking smooth and simple.</p>\n<h2>Our Partners</h2>\n<h2>Stay Connected on Special Offers</h2>\n<h2>Subscribe to Our Newsletter Today!</h2>\n<h2>Our Articles</h2>\n<h2>What to Expect on a Coach Tour in Portugal</h2>\n<h2>Who Are Chauffeur-Driven Tours in Portugal Best Suited For?</h2>\n<h2>What to Expect on a Chauffeur-Driven Tour in Portugal</h2>",
+            "url": "https://escapesportugal.com/terms-and-conditions/"
+        },
+        "privacy": {
+            "title": "Privacy Policy",
+            "updated": "September 15, 2025",
+            "body": "<p>At Go New Zealand Tours, your privacy and the protection of your personal information are very important to us. This Privacy Policy explains how we collect, use, store, and safeguard your information when you use our website, book a tour, or interact with our services. By using our website or services, you agree to the terms outlined in this policy.</p>\n<h2>1. Information We Collect</h2>\n<p>We may collect the following types of personal information when you engage with us:</p>\n<ul>\n<li><strong>Personal Identification Information:</strong> Full name, address, email, phone number, date of birth, nationality.</li>\n<li><strong>Booking Details:</strong> Travel preferences, special requests, passport information, payment details.</li>\n<li><strong>Technical Information:</strong> IP address, browser type, device details, cookies, and browsing history on our website.</li>\n<li><strong>Communications:</strong> Emails, inquiries, or feedback you send to us.</li>\n</ul>\n<h2>2. How We Use Your Information</h2>\n<ul><li>We use your personal information for the following purposes:</li><li>To process bookings, payments, and confirmations.</li><li>To personalize your travel experience and meet your preferences.</li><li>To communicate important details such as itineraries, updates, or changes to your booking.</li><li>To improve our website, services, and customer support.</li><li>To comply with legal and regulatory requirements.</li><li>For marketing purposes (only with your consent), such as sending promotions, newsletters, or offers.</li></ul>\n<h2>3. Sharing of Information</h2>\n<p>We value your trust and will never sell or rent your personal information. However, we may share your data with:</p><ul><li><p><strong>Service Providers:</strong> Hotels, transport providers, tour guides, and activity operators required to fulfill your booking.</p></li><li><p><strong>Payment Processors:</strong> Secure third-party platforms for processing payments</p></li><li><p><strong>Legal Authorities:</strong> When required by law, regulation, or legal proceedings.\u2028</p></li></ul><p>All third parties we work with are required to keep your data secure and use it only for the agreed purposes.</p>\n<h2>4. Data Security</h2>\n<p>We take appropriate security measures to protect your personal data from unauthorized access, alteration, disclosure, or destruction. This includes encryption, secure servers, and limited access to sensitive data.</p>\n<p>However, please note that no method of transmission over the internet or electronic storage is completely secure. While we strive to protect your information, we cannot guarantee absolute security.</p>\n<h2>5. Cookies and Tracking Technologies</h2>\n<p>Our website uses cookies and similar technologies to:</p><ul><li>Enhance your browsing experience.</li><li>Remember your preferences and past activity.</li><li>Analyze website traffic and performance.</li></ul><p>You can control or disable cookies through your browser settings. Please note that disabling cookies may affect certain features of our websit</p>\n<h2>6. Your Rights</h2>\n<p>Depending on your location, you may have rights under data protection laws, including:</p><ul><li>The right to access the personal information we hold about you.</li><li>The right to request corrections or updates to your information.</li><li>The right to request deletion of your personal data (subject to legal and contractual obligations).</li><li>The right to opt-out of marketing communications at any time.</li></ul><p>To exercise these rights, please contact us at privacy@gonewzealandtours.com.</p>\n<h2>7. Data Retention</h2>\n<p>Depending on your location, you may have rights under data protection laws, including:</p><ul><li>The right to access the personal information we hold about you.</li><li>The right to request corrections or updates to your information.</li><li>The right to request deletion of your personal data (subject to legal and contractual obligations).</li><li>The right to opt-out of marketing communications at any time.\u2028</li><li>To exercise these rights, please contact us at privacy@gonewzealandtours.com.</li></ul>\n<p>We retain your personal information only for as long as necessary to fulfill the purposes outlined in this policy and comply with legal or regulatory obligations. Once your data is no longer required, it will be securely deleted or anonymized.</p>\n<h2>8. Third-Party Links</h2>\n<p>Our website may contain links to third-party websites. Please note that we are not responsible for the privacy practices of these external sites. We encourage you to read their privacy policies before providing personal information.</p>\n<h2>9. Children’s Privacy</h2>\n<p>Our services are not directed to children under 16 years of age. We do not knowingly collect personal information from children. If you believe we have accidentally collected such data, please contact us so we can remove it immediately.</p>\n<h2>10. Changes to This Privacy Policy</h2>\n<p>We may update this Privacy Policy from time to time to reflect changes in our practices or legal requirements. Any updates will be posted on this page with the revised effective date.</p>\n<h2>11. Contact Us</h2>\n<p>If you have any questions about these Terms and Conditions, please contact us at:</p>\n<p>Go New Zealand Tours\u2028</p>\n<p>Kilroys House, Patrick Street, Mullingar, Co. </p>\n<p>Westmeath, N91 N6CW</p>\n<p>Email: marketing@gonewzealandtours.com</p>\n<p>Phone: +1 978 951 2191</p>\n<h2>Embark on Your Next Adventure Book Your Dream Tour Today!</h2>\n<h2>214</h2>\n<h2>NZ LOCATIONS</h2>\n<h2>149</h2>\n<h2>PRIVATE TOURS</h2>\n<h2>12</h2>\n<h2>PERSONAL ADVISORS</h2>\n<h2>7</h2>\n<h2>Days Support</h2>\n<h2>What Travelers Are Saying About Our Tours</h2>\n<p>★★★★★</p>\n<p>Our self-drive journey through Portugal was incredible. Every route, boutique stay, and wine stop felt thoughtfully chosen. We explored coastal towns and hidden villages at our own pace without ever feeling lost. It was the perfect mix of freedom and guidance.</p>\n<p>Emily B.</p>\n<p>3 days ago</p>\n<p>★★★★★</p>\n<p>The chauffeur-driven experience was exceptional. From scenic coastal roads to historic cities, everything felt seamless and elevated. Our driver shared local insights that made the trip even more meaningful. We relaxed, enjoyed the views, and simply soaked in Portugal.</p>\n<p>Michael T.</p>\n<p>5 days ago</p>\n<p>★★★★★</p>\n<p>We loved our coach tour across Portugal. The itinerary covered iconic landmarks and charming towns, all organised flawlessly. It was stress-free, social, and perfectly paced. A fantastic way to experience the country without worrying about the details.</p>\n<p>Daniel C.</p>\n<p>7 days ago</p>\n<h2>Stress-Free Payments with Our Simple Online Booking System</h2>\n<p>Planning a group trip should be fun, not stressful. Our easy-to-use payment system eliminates the hassle of chasing down payments from your group, making booking smooth and simple.</p>\n<h2>Our Partners</h2>\n<h2>Stay Connected on Special Offers</h2>\n<h2>Subscribe to Our Newsletter Today!</h2>\n<h2>Our Articles</h2>\n<h2>What to Expect on a Coach Tour in Portugal</h2>\n<h2>Who Are Chauffeur-Driven Tours in Portugal Best Suited For?</h2>\n<h2>What to Expect on a Chauffeur-Driven Tour in Portugal</h2>",
+            "url": "https://escapesportugal.com/privacy-policy/"
+        }
+    }
+}
