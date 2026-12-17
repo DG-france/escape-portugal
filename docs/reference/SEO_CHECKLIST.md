@@ -11,14 +11,16 @@
 ## Lighthouse
 **Escape Portugal, 2026-12-17** (Lighthouse 12; mobile = the default phone emulation with simulated slow 4G, desktop = `--preset=desktop`). Home `/` and package `/packages/portugals-cultural-heartland-road-journey`. Accessibility, Best practices and SEO are **100** on every run below; only mobile Performance was under 90.
 
-| Page | Size | Live before the fixes | Local before | Local after |
+| Page | Size | Live before the fixes | **Live after the fixes** | Local before / after |
 |---|---|---|---|---|
-| `/` | Mobile | **83-85** (FCP 2.6 s, LCP 3.3-3.4 s, TBT 170 ms) | 80-81 (FCP 2.7 s, LCP 4.0 s) | **89** (FCP 2.3 s, LCP 3.3 s, TBT 30 ms, CLS 0) |
-| package | Mobile | **86-87** (FCP 2.3-2.4 s, LCP 3.3 s, TBT 110-160 ms) | 78-79 (FCP 2.4 s, LCP 4.2 s) | **89** (FCP 2.0 s, LCP 3.5 s, TBT 30 ms, CLS 0) |
-| `/` | Desktop | 99 (LCP 0.7 s) | 97 | 98 |
-| package | Desktop | 99 (LCP 0.9 s) | 97 | 98 |
+| `/` | Mobile | 83-85 (FCP 2.6 s, LCP 3.3-3.4 s, TBT 170 ms) | **93-94** (FCP 1.9-2.1 s, LCP 2.8 s, TBT 40-100 ms, CLS 0) | 80-81 / 89 |
+| package | Mobile | 86-87 (FCP 2.3-2.4 s, LCP 3.3 s, TBT 110-160 ms) | **95-96** (FCP 1.7-2.0 s, LCP 2.6-2.7 s, TBT 20-30 ms, CLS 0) | 78-79 / 89 |
+| `/` | Desktop | 99 (LCP 0.7 s) | **99** (LCP 0.6 s) | 97 / 98 |
+| package | Desktop | 99 (LCP 0.9 s) | **99** (LCP 0.7 s) | 97 / 98 |
 
-"Local" is the copy behind the proxy with `LH_DELAY_HTML=600` (the live server's first byte), three mobile runs each; it scores a few points **below** the live site (live 83-87 when local read 78-81). [CONFIRM: live mobile scores after the fixes: not deployed when this was written. After `bash scripts/deploy.sh`, run `php artisan images:regenerate` on the server (re-encodes the photos at the new quality, about 1,000 images), then re-run Lighthouse on the live home and package page and put the numbers here.]
+Other live pages after the fixes (mobile, one run each): About 94, Why Us 96, Meet Our Team 97, Testimonials 97, FAQs 97, Contact 98, Packages 97, Blogs 97, an article 100, Self Drive 96, Privacy 99. They lost points elsewhere in two places, both fixed the same day: the badge in the adventure band (`tag.png`, 114x142) was squeezed into a 64x64 square (Best practices 96 on Testimonials, FAQs, Contact; now 64 px tall at its own proportions), and the consent text on the contact form's peach background was 3.84:1 (Accessibility 96 on Contact; now `text-ink`, 5.88:1).
+
+Live = https://final-lawngreen-alligator-75.hostingersite.com/ measured with the Lighthouse CLI from a Windows PC, three mobile runs each, after `php artisan images:regenerate --copied` had re-encoded the 923 copied photos on the server (the deploy's `images:import-seed` re-encodes the design photos). "Local" is the copy behind the proxy with `LH_DELAY_HTML=600`; it scores a few points **below** the live site.
 
 **What was changed (2026-12-17):**
 - **Fonts**: `scripts/subset-fonts.mjs` writes trimmed copies of the @fontsource files to `resources/fonts` (what `app.css` loads): full latin character set, but only the weights measured on every public page, the default OpenType features and no hinting. 285 KB -> 210 KB; Fraunces italic (one word on the home page) 45 -> 20 KB. Using a new weight: widen its range in the script, run it, `npm run build`.

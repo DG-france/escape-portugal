@@ -91,7 +91,8 @@
         <div class="flex items-start gap-3 {{ $modal ? 'max-sm:gap-2' : '' }}">
             <input id="{{ $formId }}-consent" type="checkbox" name="consent" value="1" required class="mt-1 h-5 w-5 shrink-0 accent-brand-red"
                    aria-describedby="{{ $formId }}-consent-err" @checked($submitted && old('consent'))>
-            <label for="{{ $formId }}-consent" class="{{ $compact ? 'text-[0.7rem] leading-snug' : 'text-xs leading-relaxed' }} {{ $modal ? 'max-sm:text-[0.65rem]' : '' }} text-ink-soft">{!! $consent !!} <span class="text-brand-red font-bold" aria-hidden="true">*</span></label>
+            {{-- consent text in ink, not ink-soft: on the contact form's peach background ink-soft was 3.84:1 --}}
+            <label for="{{ $formId }}-consent" class="{{ $compact ? 'text-[0.7rem] leading-snug' : 'text-xs leading-relaxed' }} {{ $modal ? 'max-sm:text-[0.65rem]' : '' }} text-ink">{!! $consent !!} <span class="text-brand-red font-bold" aria-hidden="true">*</span></label>
         </div>
         <div id="{{ $formId }}-consent-err" aria-live="polite">
             @if($bag->first('consent'))<p class="field-error">{{ $bag->first('consent') }}</p>@endif

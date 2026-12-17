@@ -6,7 +6,7 @@
     @if($abPhoto)<x-picture :path="$abPhoto->path" alt="" sizes="100vw" class="absolute inset-0 -z-20 h-full w-full object-cover"/>@endif
     <div class="absolute inset-0 -z-10 bg-[#2d3a44]/60" aria-hidden="true"></div>
     <div class="container-x text-center text-white">
-        <img src="{{ asset('images/site/tag.png') }}" alt="" width="64" height="64" loading="lazy" class="mx-auto size-16">
+        <img src="{{ asset('images/site/tag.png') }}" alt="" width="51" height="64" loading="lazy" class="mx-auto h-16 w-auto">
         <h2 id="adventure-title" class="mx-auto mt-6 max-w-3xl font-serif text-3xl font-bold leading-tight text-white sm:text-[2.6rem]">{{ $adventureTitle ?? 'Embark on Your Next Adventure Book Your Dream Tour Today!' }}</h2>
         <ul class="mx-auto mt-12 grid max-w-3xl grid-cols-2 gap-5 sm:grid-cols-4">
             @foreach([[214, 'Portugal Locations'], [149, 'Private Tours'], [12, 'Personal Advisors'], [7, 'Days Support']] as [$abNum, $abLabel])

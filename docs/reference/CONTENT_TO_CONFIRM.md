@@ -57,9 +57,6 @@ Terms and Conditions and Privacy Policy are the source's text (Last Updated date
 ## Not copied (no feature on this platform)
 - The source's "Stay Connected / Subscribe" newsletter boxes.
 
-## Speed (after the next deploy)
-- [ ] [CONFIRM: re-run Lighthouse on the live home and package page after the 2026-12-17 speed fixes are deployed and `php artisan images:regenerate` has run on the server, and put the numbers in SEO_CHECKLIST.md (local copy: mobile 89, desktop 98).]
-
 ## Files to delete (left over from the Go Scottish Tours platform, used by nothing)
 These could not be deleted automatically. Removing them changes nothing on the site; run `php artisan test` afterwards.
 - Views: `resources/views/landing/` (whole folder), `resources/views/partials/gst/`, `resources/views/partials/sections/`, `resources/views/partials/home/`, `partials/collection-hero.blade.php`, `partials/collection-tiles.blade.php`, `partials/ready-band.blade.php`, `partials/page-header.blade.php`, `layouts/inner.blade.php`, `pages/country.blade.php`, `pages/chauffeur-country.blade.php`.
