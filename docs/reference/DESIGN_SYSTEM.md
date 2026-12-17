@@ -15,7 +15,7 @@ Hand-built with Tailwind CSS v4. **Every brand-specific value lives in one place
 | `--font-display` / `--font-serif` | Fraunces / Playfair Display | home titles / inner-page titles |
 | `--font-alt` / `--font-ui` / `--font-mono` | Montserrat / Inter / IBM Plex Mono | card text / menus, buttons, labels / eyebrows |
 
-All fonts are self-hosted (latin subset, `font-display: swap`), as on the source.
+All fonts are self-hosted (latin subset, `font-display: swap`), as on the source. `app.css` loads trimmed copies from `resources/fonts` (only the weights the site uses, no hinting), made by `node scripts/subset-fonts.mjs`; widen a weight range there before using a new weight.
 Utilities are generated automatically: `bg-brand-red`, `text-brand-navy`, `border-brand-orange`, `font-display`, etc.
 
 ## Component classes (`app.css`)
@@ -48,7 +48,7 @@ Avoid `!text-*` overrides on headings; change the base scale instead.
 Mobile first; sections use `py-16 sm:py-20`; content in `.container-x`; side gutters never below 16px; nothing wider than the viewport (verified at 360/768/1280). Motion respects `prefers-reduced-motion`. Focus ring is tangerine 3px on every focusable element.
 
 ## Re-skinning for another GoTour brand
-1. Change the colour/font tokens in `@theme`. If you change fonts: `npm i @fontsource-variable/<font>`, update the two `@font-face` blocks and the preload list in `App\Support\Seo::fontPreloads()`.
+1. Change the colour/font tokens in `@theme`. If you change fonts: `npm i @fontsource-variable/<font>`, add it to the list in `scripts/subset-fonts.mjs` and run `node scripts/subset-fonts.mjs`, then update the `@font-face` blocks (pointing at `resources/fonts`) and the preload list in `App\Support\Seo::fontPreloads()`.
 2. Check contrast of text-on-colour pairs (AA 4.5:1 normal, 3:1 large). Keep one dark colour for text, one strong action colour for buttons.
 3. Admin > Site settings: brand name, legal company name, logo, favicon, default SEO.
 4. Change seeders (`CatalogSeeder`, `QuizSeeder`, `ContentSeeder`, `PagesSeeder`) and `config/escapesportugal.php` defaults; replace `database/seed-images/` + `credits.json`, update `ImageSeeder` mapping and the destinations in the hero quiz question.

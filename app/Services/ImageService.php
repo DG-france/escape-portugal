@@ -19,7 +19,8 @@ class ImageService
 {
     public const WIDTHS = [480, 768, 1280, 1920, 2560, 3840];
 
-    public const QUALITY = 85;
+    // 75, not 85: about 20% lighter photos, hard to tell apart (Lighthouse mobile audit 2026-12-17; images:regenerate re-encodes)
+    public const QUALITY = 75;
 
     public const MAX_BYTES = 8 * 1024 * 1024;
 
@@ -38,11 +39,14 @@ class ImageService
         ]);
     }
 
-    /** Re-encode an existing Media row in place from a (higher quality) source file; paths stay the same. */
+    /** Re-encode an existing Media row in place from its source file; paths stay the same and files are overwritten, so the live photo never goes missing. */
     public function regenerate(Media $media, string $sourcePath): Media
     {
-        $this->delete($media, keepRow: true);
+        $old = $media->widths;
         $info = $this->encode($sourcePath, $media->path);
+        foreach (array_diff($old, $info['widths']) as $w) {
+            Storage::disk('public')->delete("{$media->path}-{$w}.webp");
+        }
         $media->update($info);
 
         return $media;

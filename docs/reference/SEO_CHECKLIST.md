@@ -5,49 +5,40 @@
 - Unique `<title>` and meta description per page (edit in Admin), canonical URL, Open Graph + Twitter cards, per-page `noindex` toggle.
 - JSON-LD: `TravelAgency` (all pages), `BreadcrumbList`, `FAQPage` (tour type, destination and travel style pages when they have FAQs of their own, `/faqs` and packages with FAQs; the home page shows no FAQs so it has none), `TouristTrip` (packages; **no price Offer is emitted while a package is flagged Sample**), `Article` (guides).
 - `/sitemap.xml` auto-generated (excludes drafts, noindex, thank-you, admin); `/robots.txt` blocks `/admin`, `/thank-you`, `/enquiry` and lists the sitemap. Filtered package listings (`?type=`/`?destination=`) are `noindex`.
-- Images: WebP, `srcset`, width/height set (no layout shift), lazy below the fold, hero preloaded, alt text mandatory in admin. Fonts self-hosted, `font-display: swap`, preloaded. About 30 KB gzipped JS and 15 KB CSS (brotli) on public pages. reCAPTCHA loads only when a form is used.
+- Images: WebP, `srcset`, width/height set (no layout shift), lazy below the fold, hero preloaded, alt text mandatory in admin. Fonts self-hosted and trimmed to the weights the site uses (`resources/fonts`, made by `scripts/subset-fonts.mjs`), `font-display: swap`, the two first-screen ones preloaded. CSS inlined; the page script (about 33 KB gzipped, Alpine) is fetched after the first paint. Photos WebP quality 75. reCAPTCHA loads only when a form is used.
 - Security headers, HTTPS HSTS header when served over HTTPS, `.htaccess` compression and long caching for `/build`.
 
 ## Lighthouse
-**Escape Portugal, 2026-12-15** (Lighthouse 12.8, local copy behind `scripts/lighthouse-proxy.mjs` with `APP_URL=http://127.0.0.1:8001` so every asset is same-origin, as on one production domain):
+**Escape Portugal, 2026-12-17** (Lighthouse 12; mobile = the default phone emulation with simulated slow 4G, desktop = `--preset=desktop`). Home `/` and package `/packages/portugals-cultural-heartland-road-journey`. Accessibility, Best practices and SEO are **100** on every run below; only mobile Performance was under 90.
 
-| Page | Size | Perf | A11y | Best practices | SEO | FCP / LCP |
-|---|---|---|---|---|---|---|
-| `/` | Desktop | 97 | 100 | 100 | 100 | 0.6 s / 1.2 s |
-| `/` | Mobile | 70-81 | 100 | 100 | 100 | 2.7 s / 4.0 s |
-| `/packages/portugals-cultural-heartland-road-journey` | Desktop | 97 | 100 | 100 | 100 | 0.5 s / 1.2 s |
-| `/packages/portugals-cultural-heartland-road-journey` | Mobile | 79-82 | 100 | 100 | 100 | 2.4 s / 4.2 s |
+| Page | Size | Live before the fixes | Local before | Local after |
+|---|---|---|---|---|
+| `/` | Mobile | **83-85** (FCP 2.6 s, LCP 3.3-3.4 s, TBT 170 ms) | 80-81 (FCP 2.7 s, LCP 4.0 s) | **89** (FCP 2.3 s, LCP 3.3 s, TBT 30 ms, CLS 0) |
+| package | Mobile | **86-87** (FCP 2.3-2.4 s, LCP 3.3 s, TBT 110-160 ms) | 78-79 (FCP 2.4 s, LCP 4.2 s) | **89** (FCP 2.0 s, LCP 3.5 s, TBT 30 ms, CLS 0) |
+| `/` | Desktop | 99 (LCP 0.7 s) | 97 | 98 |
+| package | Desktop | 99 (LCP 0.9 s) | 97 | 98 |
 
-Mobile performance is held back by the fonts: the source design uses six families (IBM Plex Sans 400/600, Inter, IBM Plex Mono, Fraunces + italic, Montserrat, Playfair Display), eight woff2 files (~265 KB) that the page requests at the highest priority before first paint. [CONFIRM: to reach 90 on mobile, drop some families (e.g. use Fraunces for the Playfair titles, IBM Plex for Montserrat and Inter); this changes the look copied from the source.] Fixed during the audit: contrast of "More Info" on package cards and of the active menu item, the Duration/Price bar `<dl>` markup.
+"Local" is the copy behind the proxy with `LH_DELAY_HTML=600` (the live server's first byte), three mobile runs each; it scores a few points **below** the live site (live 83-87 when local read 78-81). [CONFIRM: live mobile scores after the fixes: not deployed when this was written. After `bash scripts/deploy.sh`, run `php artisan images:regenerate` on the server (re-encodes the photos at the new quality, about 1,000 images), then re-run Lighthouse on the live home and package page and put the numbers here.]
 
-The table below is the platform's result on the site it was built from (Go Scottish Tours, 2026-11-30, Lighthouse 12), for reference.
+**What was changed (2026-12-17):**
+- **Fonts**: `scripts/subset-fonts.mjs` writes trimmed copies of the @fontsource files to `resources/fonts` (what `app.css` loads): full latin character set, but only the weights measured on every public page, the default OpenType features and no hinting. 285 KB -> 210 KB; Fraunces italic (one word on the home page) 45 -> 20 KB. Using a new weight: widen its range in the script, run it, `npm run build`.
+- **Page script after the first paint**: the layout fetches `app.js` (Alpine) just after the first frame instead of in `<head>`, and the start-up code that measures the layout (carousels, footer tone, eyebrows, tint) runs after the first paint (`afterFirstPaint` in `app.js`). This removed the long script task before the first paint and took 33 KB out of the hero photo's way. So nothing moves when it arrives, the header and the quiz's first question are drawn by the server in their final look (header colour and padding as static classes that Alpine switches both ways; the quiz copy uses `flow-root`, `text-wrap` and the same empty line as the live step). Checked on nine pages at 412 and 1350 px with the script blocked: header, hero, headings and quiz in the same place. Trade-off: on a slow phone the menus and quiz respond a fraction of a second after the page shows.
+- **Photos**: `ImageService::QUALITY` 85 -> 75 (about 18% lighter: the local media folder went 500 -> 410 MB; the package hero 82 -> 66 KB). `php artisan images:regenerate` re-encodes in place from the originals (copied photos from `storage/app/source-cache`, design photos from `database/seed-images`; `--copied` for the first group only); files are overwritten, never deleted first.
+- **Favicon** 48 px copy (28 -> 4 KB; fetched early), **header logos** 160 px tall copies (31 / 19 -> 11 / 8 KB).
 
-| Page | Size | Perf | A11y | Best practices | SEO | LCP |
-|---|---|---|---|---|---|---|
-| `/` | Mobile | 93 (80 on a cold first run) | 100 | 100** | 100 | 3.1 s |
-| `/` | Desktop | 99 | 100 | 100** | 100 | 0.8 s |
-| a package page | Mobile | 99 | 100 | 100** | 100 | |
-| a package page | Desktop | 99 | 100 | 100** | 100 | |
+**Tried and dropped:** `content-visibility: auto` on below-the-fold sections (blocking time rose to 270-400 ms, first paint unchanged); no font preloads (first paint 2.3 -> 2.7 s and some layout shift); cheaper photo URL building (no measurable server gain).
 
-** 96 through the proxy (CORS noise for assets linked to `APP_URL`), 100 when tested against `php artisan serve` directly. Home mobile LCP element is the hero sub-heading text; CLS 0.02 (quiz card). The Go Germany history of earlier runs and fixes is below for reference.
+**What still costs time on phones:** the HTML (about 450 KB, 40 KB compressed: header menus with photos, the quiz, 30 package cards on the home page), about 0.3 s for the shared server to build a page (0.15-0.2 s locally; 66 `<x-picture>` and 77 `<x-icon>` components are most of it), and six font families (the look copied from the source). The largest element on phones is the hero photo.
 
-**How it was measured.** The live host (Hostinger CDN) answers Lighthouse with `403`, so the live site cannot be audited with it (use PageSpeed Insights or Chrome DevTools on the live site instead). The numbers above are from a local copy behind `scripts/lighthouse-proxy.mjs`, which serves `public/` files directly with brotli and the production cache headers (`php artisan serve` alone is single-threaded and uncompressed: it scored 77 and 86 on mobile purely because of that). The proxy keeps the visitor's Host header, so with `APP_URL=http://127.0.0.1:8001` in `.env` (put it back to :8000 afterwards) every link, preload and image is same-origin; otherwise fonts are downloaded twice and Best practices reads 96 (CORS noise).
+**How to measure.** Lighthouse now works on the live site (the Hostinger CDN no longer answers it with 403): `npx lighthouse <url>` (add `--preset=desktop`). For a local copy, run the PHP server from `public/` with `APP_URL` pointing at the proxy (no `.env` edit needed) and the proxy with the live server's delay:
 ```
-php artisan serve                      # terminal 1
-node scripts/lighthouse-proxy.mjs      # terminal 2 (project root)
-npx lighthouse http://127.0.0.1:8001/ --preset=desktop --view      # or omit --preset for mobile
+cd public && APP_URL=http://127.0.0.1:8001 php -S 127.0.0.1:8000 ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php   # terminal 1
+LH_DELAY_HTML=600 node scripts/lighthouse-proxy.mjs                                                                                       # terminal 2 (project root)
+npx lighthouse http://127.0.0.1:8001/ --view                                                                                               # add --preset=desktop
 ```
-MySQL must be running (XAMPP) for the local copy to render. Run each mobile test a couple of times and ignore a first run straight after editing a Blade file (view recompile makes FCP spike to about 4.5 s).
+The proxy serves `public/` files directly with brotli and production cache headers and keeps the Host header, so every link and preload is same-origin. MySQL must be running (XAMPP). Run each mobile test two or three times and ignore a first run straight after editing a Blade file.
 
-**What was fixed (everything that scored under 90 or lost points):**
-- Accessibility (home 96): the "Itineraries" and counter blocks were `<dl>`s with the `<dd>` before the `<dt>`. Now `<dt>` then `<dd>`, shown value-over-label with `flex-col-reverse`.
-- SEO (home 92): 21 "More info" links had no descriptive text. They now read "Explore Self Drive" (tour types) and "View details" (packages).
-- Header logo link: `aria-label` ("Escape Portugal home") did not contain the visible text; it is now the plain brand name.
-- Signature cards: image `sizes` match the new mobile carousel width.
-- Package page: preload for the first gallery photo.
-- Gotcha found on the way: do **not** put `sr-only` (absolutely positioned) text inside the home page carousels. It made Chrome report an off-screen card photo as the LCP element and the mobile score fell to 61-88. Use visible descriptive text or `aria-label` for names instead (but Lighthouse `link-text` only reads visible text).
-
-**Not covered:** other pages (about, contact, guides, tour types) were not re-run this time; the 2026-11-11 results were 97-98 for `/contact` and 95-96 for `/packages`. The photos are served with 7-day cache headers (`/build` is immutable for a year); long-lived caching for `/storage` is a possible later gain.
+**Earlier fixes (2026-12-15):** `<dl>` order on the "Itineraries" and counter blocks (`<dt>` then `<dd>`); descriptive link text ("Explore Self Drive", "View details"); header logo link text; carousel image `sizes`; package page gallery preload; contrast of "More Info" and the active menu item. Gotcha: do **not** put `sr-only` (absolutely positioned) text inside the home page carousels: Chrome reported an off-screen card photo as the LCP element.
 
 ## Before launch
 - [ ] Replace every `[CONFIRM: ...]`, SAMPLE and PLACEHOLDER item (CONTENT_TO_CONFIRM.md).

@@ -98,9 +98,9 @@ class Seo
     {
         $urls = [];
         // the hero title (Fraunces) and the body text (IBM Plex Sans)
-        foreach (['@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2', '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2'] as $f) {
+        foreach (['fraunces-latin-wght-normal.woff2', 'ibm-plex-sans-latin-400-normal.woff2'] as $f) {
             try {
-                $urls[] = Vite::asset("node_modules/{$f}");
+                $urls[] = Vite::asset("resources/fonts/{$f}");
             } catch (\Throwable) {
             }
         }

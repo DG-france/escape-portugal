@@ -31,7 +31,7 @@
         <link rel="icon" href="{{ $faviconMedia->url(min($faviconMedia->widths)) }}" type="image/webp">
     @else
         {{-- the escapesportugal.com favicon (logo mark), copied 2026-12-15 --}}
-        <link rel="icon" href="{{ asset('images/site/favicon.png') }}" type="image/png">
+        <link rel="icon" href="{{ asset('images/site/favicon-48.png') }}" type="image/png" sizes="48x48">{{-- 4 KB copy of favicon.png (28 KB): fetched early, so kept small --}}
         <link rel="apple-touch-icon" href="{{ asset('images/site/favicon.png') }}">
     @endif
 
@@ -42,7 +42,10 @@
     @php $inlineCss = \App\Support\Assets::inlineCss(); @endphp
     @if($inlineCss)
         <style>{!! $inlineCss !!}</style>
-        @vite('resources/js/app.js')
+        {{-- The page script (Alpine: menus, quiz, forms, carousels) is fetched just after the first paint, so on a phone it
+             does not compete with the hero photo and fonts (Lighthouse mobile, 2026-12-17). Everything it shows or hides
+             carries x-cloak or is already drawn by the server. --}}
+        <script>addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>setTimeout(()=>{const s=document.createElement('script');s.type='module';s.src=@json(\Illuminate\Support\Facades\Vite::asset('resources/js/app.js'));document.head.append(s)})))</script>
     @else
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     @endif

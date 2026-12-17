@@ -18,8 +18,9 @@
 
         {{-- First question rendered on the server (fast first paint); Alpine swaps in the live version, which looks the same --}}
         @if($first)
-            <div x-show="!ready" x-ref="ssr" inert aria-hidden="true">
-                <p class="text-center font-display text-lg font-semibold text-[#111] sm:text-xl">{{ $first['question'] }}</p>
+            {{-- flow-root, text-wrap and the empty mt-3 line below copy the live <fieldset>, <legend> and Back line, so nothing moves when it swaps --}}
+            <div x-show="!ready" x-ref="ssr" inert aria-hidden="true" class="flow-root">
+                <p class="text-center font-display text-lg font-semibold text-wrap text-[#111] sm:text-xl">{{ $first['question'] }}</p>
                 @if($first['type'] === 'tiles')
                     <div class="mx-auto mt-4 grid max-w-xl grid-cols-[repeat(var(--cols),minmax(0,1fr))] gap-2.5 {{ count($first['options']) === 4 ? 'max-sm:!grid-cols-2' : '' }}" style="--cols: {{ min(4, count($first['options'])) }}">
                         @foreach($first['options'] as $o)
@@ -30,6 +31,7 @@
                         @endforeach
                     </div>
                 @endif
+                <p class="mt-3 text-center"></p>
             </div>
         @endif
 

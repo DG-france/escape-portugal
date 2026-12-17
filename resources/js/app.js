@@ -4,6 +4,12 @@ import focus from '@alpinejs/focus';
 window.Alpine = Alpine;
 Alpine.plugin(focus);
 
+// Start-up work that measures the layout (offsetWidth, getComputedStyle) runs after the first frame is painted,
+// not before it: on a phone it held the first paint back by about 0.5 s (Lighthouse, 2026-12-17).
+// onReady also works when this file loads after DOMContentLoaded.
+const onReady = (fn) => (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn());
+const afterFirstPaint = (fn) => onReady(() => requestAnimationFrame(() => setTimeout(fn, 0)));
+
 /* ------------------------------------------------------------------
  | reCAPTCHA v2 (checkbox), explicit rendering, loaded lazily so the
  | Google script only downloads when somebody actually uses a form.
@@ -271,7 +277,7 @@ function initCarousels() {
         build();
     });
 }
-document.addEventListener('DOMContentLoaded', initCarousels);
+afterFirstPaint(initCarousels);
 
 /** Mouse drag-to-scroll for [data-drag-scroll] rows (touch already scrolls natively). */
 function initDragScroll() {
@@ -310,7 +316,7 @@ function initDragScroll() {
         el.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
     });
 }
-document.addEventListener('DOMContentLoaded', initDragScroll);
+afterFirstPaint(initDragScroll);
 
 /* ------------------------------------------------------------------
  | Scroll reveal: a section marked data-reveal="<effect>" animates its
@@ -358,7 +364,7 @@ function initReveal() {
         io.observe(sec);
     });
 }
-document.addEventListener('DOMContentLoaded', initReveal);
+onReady(initReveal);
 
 // Number counters: <dd data-count-to="18"> counts up from 0 the first time it scrolls into view.
 // The real number is already in the HTML (no-JS, search engines, reduced motion), so nothing is lost if this does not run.
@@ -382,7 +388,7 @@ function initCounters() {
     }, { threshold: 0.6 });
     els.forEach((el) => io.observe(el));
 }
-document.addEventListener('DOMContentLoaded', initCounters);
+onReady(initCounters);
 
 // Date fields: a click anywhere in the box opens the calendar, not only the small icon.
 // Delegated, so pop-up forms are covered. Listens to mouseup, not click: the compact forms switch from type="text"
@@ -393,7 +399,8 @@ document.addEventListener('mouseup', (e) => {
     try { el.showPicker(); } catch { /* older browser: its own date control still works */ }
 });
 
-Alpine.start();
+// After the first paint too: Alpine walks the whole page (about 200 ms on a phone). Elements it hides carry x-cloak.
+afterFirstPaint(() => Alpine.start());
 
 /*
 | Footer tone: the footer is white by default; when the section right above it is
@@ -441,7 +448,7 @@ function initFooterTone() {
 
     footer.classList.toggle('is-dark', tone() === 'light');
 }
-document.addEventListener('DOMContentLoaded', initFooterTone);
+afterFirstPaint(initFooterTone);
 
 /*
 | Eyebrows stay on one line (white-space: nowrap in app.css). On a narrow
@@ -475,7 +482,7 @@ function fitEyebrows() {
     });
     document.fonts?.ready.then(fit);
 }
-document.addEventListener('DOMContentLoaded', fitEyebrows);
+afterFirstPaint(fitEyebrows);
 
 /*
 | Sections with [data-tint-near-white] (the testimonial cards) are white by
@@ -520,7 +527,7 @@ function initTintNearWhite() {
         if (near) sec.style.backgroundColor = '#f1faff';
     });
 }
-document.addEventListener('DOMContentLoaded', initTintNearWhite);
+afterFirstPaint(initTintNearWhite);
 
 // Lazy images inside a closed <details> (package itinerary days) are often never fetched when the day is opened
 // (Chrome skips them while the content was hidden). Switch them to eager loading as soon as a <details> opens.

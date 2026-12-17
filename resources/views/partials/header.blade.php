@@ -18,26 +18,27 @@
     ];
     $logo = \App\Models\Media::forPath($site['logo'] ?? null);
     $v = fn (string $f) => asset("images/site/$f").'?v='.@filemtime(public_path("images/site/$f"));
-    $logoColor = $logo ? $logo->url(min(480, max($logo->widths))) : $v('logo.webp');
-    $logoWhite = $logo ? $logoColor : $v('logo-white.webp');
+    $logoColor = $logo ? $logo->url(min(480, max($logo->widths))) : $v('logo-160.webp');   // 160px-tall copies of logo.webp / logo-white.webp (shown 56-74px tall)
+    $logoWhite = $logo ? $logoColor : $v('logo-white-160.webp');
     $clear = \Illuminate\Support\Facades\View::hasSection('transparent_header');
     $phone = $site['phone'] ?? '';
     $active = fn (string ...$names) => request()->routeIs(...$names);
     $typeActive = fn (string $slug) => request()->is('tours/'.$slug) || (request()->routeIs('packages.show') && request()->route('package')?->tourType?->slug === $slug);
 @endphp
-<header class="{{ $clear ? 'fixed inset-x-0' : 'sticky' }} top-0 z-40 transition-colors duration-300"
+{{-- The starting look is in the HTML (the page script loads after the first paint); Alpine switches both ways from there. --}}
+<header class="{{ $clear ? 'fixed inset-x-0 bg-transparent text-white' : 'sticky bg-white text-[#333] shadow-[0_2px_12px_rgb(0_0_0/0.08)]' }} top-0 z-40 transition-colors duration-300"
         x-data="{ mobile: false, menu: null, scrolled: {{ $clear ? 'false' : 'true' }},
                   hover(name) { if (window.matchMedia('(hover: hover)').matches) this.menu = name } }"
         @keydown.escape="mobile = false; menu = null" @click.outside="menu = null"
         @if($clear) x-init="scrolled = window.scrollY > 24" @scroll.window.passive="scrolled = window.scrollY > 24" @endif
-        :class="scrolled || mobile || menu ? 'bg-white text-[#333] shadow-[0_2px_12px_rgb(0_0_0/0.08)]' : 'bg-transparent text-white'">
-    <div class="container-x flex items-center justify-between gap-4 transition-[padding] duration-300" :class="scrolled ? 'py-2' : 'py-3.5'">
+        :class="{ 'bg-white text-[#333] shadow-[0_2px_12px_rgb(0_0_0/0.08)]': scrolled || mobile || menu, 'bg-transparent text-white': !(scrolled || mobile || menu) }">
+    <div class="container-x flex items-center justify-between gap-4 transition-[padding] duration-300 {{ $clear ? 'py-3.5' : 'py-2' }}" :class="{ 'py-2': scrolled, 'py-3.5': !scrolled }">
         <a href="{{ route('home') }}" class="shrink-0" aria-label="{{ $site['brand_name'] }} home">
             @if($clear)
-                <img src="{{ $logoWhite }}" alt="{{ $site['brand_name'] }}" width="360" height="324" class="h-16 w-auto lg:h-[4.6rem]" x-show="!(scrolled || mobile || menu)">
-                <img src="{{ $logoColor }}" alt="{{ $site['brand_name'] }}" width="360" height="332" class="h-14 w-auto lg:h-16" x-show="scrolled || mobile || menu" x-cloak>
+                <img src="{{ $logoWhite }}" alt="{{ $site['brand_name'] }}" width="178" height="160" class="h-16 w-auto lg:h-[4.6rem]" x-show="!(scrolled || mobile || menu)">
+                <img src="{{ $logoColor }}" alt="{{ $site['brand_name'] }}" width="173" height="160" class="h-14 w-auto lg:h-16" x-show="scrolled || mobile || menu" x-cloak>
             @else
-                <img src="{{ $logoColor }}" alt="{{ $site['brand_name'] }}" width="360" height="332" class="h-14 w-auto lg:h-16">
+                <img src="{{ $logoColor }}" alt="{{ $site['brand_name'] }}" width="173" height="160" class="h-14 w-auto lg:h-16">
             @endif
         </a>
 
